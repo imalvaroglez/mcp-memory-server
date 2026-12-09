@@ -8,6 +8,8 @@ Supports TurboQuant-compressed embeddings for space-efficient storage
 and fast approximate similarity search.
 """
 
+from __future__ import annotations
+
 import json
 import sqlite3
 import logging
