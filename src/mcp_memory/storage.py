@@ -8,7 +8,10 @@ Supports TurboQuant-compressed embeddings for space-efficient storage
 and fast approximate similarity search.
 """
 
+from __future__ import annotations
+
 import json
+import os
 import sqlite3
 import logging
 from datetime import datetime
@@ -29,9 +32,15 @@ class MemoryStorage:
         Initialize storage.
         
         Args:
-            db_path: Path to SQLite database (default: ~/.mcp-memory/memory.db)
+            db_path: Path to SQLite database (default: $MCP_MEMORY_DB if set,
+                otherwise ~/.mcp-memory/memory.db)
         """
-        self.db_path = Path(db_path) if db_path else DEFAULT_DB_PATH
+        if db_path:
+            self.db_path = Path(db_path)
+        elif os.environ.get("MCP_MEMORY_DB"):
+            self.db_path = Path(os.environ["MCP_MEMORY_DB"]).expanduser()
+        else:
+            self.db_path = DEFAULT_DB_PATH
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._conn = None
         self._init_db()
