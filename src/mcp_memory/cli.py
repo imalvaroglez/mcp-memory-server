@@ -39,7 +39,7 @@ def main():
         "--db",
         type=Path,
         default=None,
-        help="Database path (default: ~/.mcp-memory/memory.db)",
+        help="Database path (default: $MCP_MEMORY_DB or ~/.mcp-memory/memory.db)",
     )
     server_parser.add_argument(
         "--model",
